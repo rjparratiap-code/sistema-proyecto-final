@@ -1,0 +1,70 @@
+
+Escenarios BDD-Gherkin para HU-001 (Sincronización de Hora Real Mundial en Entregas)
+Característica: Sincronización de hora oficial mundial en el módulo de entregas
+
+Escenario 1.1: Visualización de hora oficial sincronizada al ingresar a una tarea
+Dado que estoy autenticado como estudiante en el Aula Virtual
+Y el reloj local de mi computadora está adelantado o atrasado por 10 minutos
+Cuando ingreso a la pantalla de subida de archivos de una tarea activa
+Entonces el sistema muestra la hora oficial sincronizada con el servidor horario mundial (NTP)
+Y calcula el tiempo restante exacto hasta la fecha límite sin verse afectado por el reloj de mi dispositivo.
+
+Escenario 1.2: Subida exitosa de archivo segundos antes del cierre según hora oficial
+Dado que la hora oficial mundial sincronizada marca 23:59:45 y el límite de entrega es 23:59:59
+Cuando selecciono mi archivo y confirmo el envío dentro de ese margen
+Entonces el sistema acepta la entrega y registra la marca de tiempo oficial del servidor NTP
+Y muestra un comprobante con la hora real verificada.
+
+Escenario 1.3: Bloqueo automático al cumplirse la hora límite oficial
+Dado que me encuentro en la vista de entrega de una tarea abierta
+Cuando el reloj sincronizado del Aula Virtual alcanza exactamente la hora de cierre configurada
+Entonces el botón de subida de archivos se deshabilita automáticamente en tiempo real
+Y el sistema informa que el plazo oficial de entrega ha concluido.
+
+
+
+
+Escenarios BDD-Gherkin para HU-002 (Continuidad del Servicio sin Caídas Inesperadas)
+Característica: Alta disponibilidad y estabilidad del Aula Virtual ante picos de carga
+
+Escenario 2.1: Operación estable durante picos masivos de usuarios concurrentes
+Dado que el Aula Virtual se encuentra operando en horario pico de cierre de actividades
+Cuando 500 estudiantes simultáneos acceden a sus cursos y suben archivos en un intervalo de 5 minutos
+Entonces la plataforma responde a todas las solicitudes sin mostrar errores de servidor (HTTP 500/503)
+Y mantiene un tiempo de respuesta aceptable sin desconectar a los usuarios.
+
+Escenario 2.2: Recuperación automática ante fallo inesperado de una instancia del servidor
+Dado que el sistema cuenta con monitoreo activo de salud (health check) y respaldo de instancias
+Cuando uno de los nodos de aplicación sufre una interrupción repentina
+Entonces el balanceador redirige el tráfico automáticamente hacia una instancia saludable en menos de 10 segundos
+Y el servicio continúa disponible sin caída perceptible para el estudiante.
+
+Escenario 2.3: Conservación de sesión activa ante conmutación por fallo
+Dado que estoy autenticado como estudiante revisando el contenido de un curso
+Cuando ocurre un reinicio programado o conmutación de instancia en el backend
+Entonces mi sesión permanece activa gracias al almacenamiento distribuido
+Y puedo continuar navegando sin perder mi avance ni ser expulsado al inicio de sesión.
+
+
+
+
+Escenarios BDD-Gherkin para HU-003 (Selección y Aplicación de Tema Visual)
+Característica: Selección y aplicación de tema visual en el Aula Virtual
+
+Escenario 3.1: Cambio a Modo Oscuro desde las preferencias visuales
+Dado que estoy autenticado como estudiante en el Aula Virtual
+Y el tema activo actual es "Modo Claro"
+Cuando abro el menú de preferencias visuales y selecciono "Modo Oscuro"
+Entonces la interfaz actualiza inmediatamente sus colores y componentes al esquema oscuro
+Y todos los textos conservan una relación de contraste legible.
+
+Escenario 3.2: Activación de Modo Alto Contraste para accesibilidad
+Dado que estoy autenticado como estudiante en cualquier vista del Aula Virtual
+Cuando selecciono la opción "Alto Contraste" en el selector de tema
+Entonces los bordes, botones, enlaces y textos adoptan alto contraste
+Y los indicadores de foco del teclado son claramente visibles al navegar.
+
+Escenario 3.3: Persistencia del tema elegido tras cerrar e iniciar nueva sesión
+Dado que seleccioné y apliqué el tema "Modo Oscuro" en mi cuenta de estudiante
+Cuando cierro sesión y vuelvo a iniciar sesión en el Aula Virtual
+Entonces la plataforma carga directamente con el "Modo Oscuro" aplicado.
