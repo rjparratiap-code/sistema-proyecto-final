@@ -1,0 +1,5 @@
+Para HU-001 (hora mundial en entregas): Configurar consulta al servidor NTP y devolver la hora oficial sincronizada en el endpoint de entregas (5h).
+
+Para HU-002 (evitar caídas inesperadas): Configurar verificación de estado (health check) y reinicio automático ante fallo de instancia (6h).
+
+Para HU-003 (temas visuales): Crear variables para Modo Claro, Modo Oscuro y Alto Contraste y conectarlas al selector
