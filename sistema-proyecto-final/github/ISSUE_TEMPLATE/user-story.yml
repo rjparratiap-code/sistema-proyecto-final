@@ -1,0 +1,8 @@
+HU-001:
+Como estudiante del Aula Virtual, quiero que el sistema sincronice su reloj con la hora oficial mundial (servidor NTP) y la muestre en tiempo real en la pantalla de entregas, para subir mis archivos con certeza exacta del tiempo restante y evitar cierres anticipados o desfasados.
+
+HU-002:
+Como estudiante del Aula Virtual, quiero que la plataforma mantenga alta disponibilidad y tolerancia a fallos ante picos de usuarios concurrentes, para acceder a mis clases, materiales y entregas sin sufrir caídas inesperadas del servicio.
+
+HU-003:
+Como estudiante del Aula Virtual, quiero seleccionar y aplicar el tema visual de mi preferencia (Modo Claro, Modo Oscuro o Alto Contraste), para adaptar la plataforma a mis necesidades de comodidad visual y accesibilidad durante mis horas de estudio.
